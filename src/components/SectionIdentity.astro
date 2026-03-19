@@ -1,0 +1,43 @@
+---
+// Final Identity & Contact Section
+---
+<section class="section-identity min-h-screen relative z-50 bg-transparent flex flex-col items-center justify-center text-center px-6 pointer-events-auto">
+  <div class="max-w-4xl mx-auto identity-content w-full">
+    <h2 class="font-display text-5xl md:text-7xl font-bold mb-8 text-white relative">
+      Let’s build something together
+    </h2>
+    <p class="font-sans text-xl md:text-3xl text-zinc-400 mb-12 max-w-2xl mx-auto">
+      Ready for the next transformation.
+    </p>
+    
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6 social-links w-full">
+      <a href="mailto:hello@example.com" class="px-8 py-4 rounded-full border border-zinc-700 bg-zinc-900/50 backdrop-blur-sm text-white font-sans text-sm uppercase tracking-widest hover:bg-white hover:text-black hover:border-white transition-colors duration-300">
+        Email
+      </a>
+      <a href="#" class="px-8 py-4 rounded-full border border-zinc-700 bg-zinc-900/50 backdrop-blur-sm text-white font-sans text-sm uppercase tracking-widest hover:bg-white hover:text-black hover:border-white transition-colors duration-300">
+        LinkedIn
+      </a>
+      <a href="#" class="px-8 py-4 rounded-full border border-zinc-700 bg-zinc-900/50 backdrop-blur-sm text-white font-sans text-sm uppercase tracking-widest hover:bg-white hover:text-black hover:border-white transition-colors duration-300">
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.section-identity',
+      start: 'top 60%',
+    }
+  });
+
+  tl.from('.identity-content h2', { y: 50, opacity: 0, duration: 1, ease: 'power3.out' })
+    .from('.identity-content p', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+    .from('.social-links a', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, '-=0.4');
+</script>

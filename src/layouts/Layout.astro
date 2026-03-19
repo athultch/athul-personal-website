@@ -1,23 +1,59 @@
+---
+import '@fontsource/inter';
+import '@fontsource/space-grotesk';
+import '../styles/global.css';
+import VerticalProgress from '../components/VerticalProgress.astro';
+
+// Here we can also add some Lenis initialize logic if we prefer it globally, 
+// but often it's done via a client script inside the Layout.
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Athul R - Cinematic Portfolio</title>
+		<meta name="description" content="The transformation timeline of Athul R from Sales to Developer. A cinematic, responsive, parallax portfolio." />
+		<meta property="og:title" content="Athul R - Cinematic Portfolio" />
+		<meta property="og:description" content="The transformation timeline of Athul R from Sales to Developer." />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Athul R - Cinematic Portfolio" />
+		<meta name="twitter:description" content="The transformation timeline of Athul R from Sales to Developer." />
 	</head>
 	<body>
+		<VerticalProgress />
 		<slot />
+		
+		<script>
+			import Lenis from '@studio-freight/lenis';
+			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
+
+			const lenis = new Lenis({
+				duration: 1.2,
+				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+				direction: 'vertical',
+				gestureDirection: 'vertical',
+				smooth: true,
+				mouseMultiplier: 1,
+				smoothTouch: false,
+				touchMultiplier: 2,
+				infinite: false,
+			});
+
+			lenis.on('scroll', ScrollTrigger.update);
+
+			gsap.ticker.add((time)=>{
+				lenis.raf(time * 1000);
+			});
+
+			gsap.ticker.lagSmoothing(0);
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

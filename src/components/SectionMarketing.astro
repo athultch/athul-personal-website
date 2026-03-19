@@ -1,0 +1,51 @@
+---
+// Marketing Phase Section
+---
+<section class="section-marketing min-h-screen flex items-center pt-24 pb-24 relative z-30 bg-transparent pointer-events-auto">
+  <div class="container mx-auto px-6 max-w-5xl">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="marketing-visual order-2 md:order-1">
+        <div class="w-full aspect-[4/3] bg-zinc-800 rounded-lg overflow-hidden relative group">
+          <div class="absolute inset-0 bg-gradient-to-bl from-blue-900/40 to-transparent transition-opacity duration-700 group-hover:opacity-70"></div>
+        </div>
+      </div>
+      <div class="marketing-text order-1 md:order-2">
+        <p class="font-sans text-sm uppercase tracking-widest text-blue-500 mb-4 font-bold">Phase 02</p>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white">Then I moved into Marketing</h2>
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed">
+          Focusing on empathy, growth, and high-level strategy to navigate changing environments.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.marketing-text', {
+    scrollTrigger: {
+      trigger: '.section-marketing',
+      start: 'top 75%',
+    },
+    y: 50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out'
+  });
+
+  gsap.from('.marketing-visual', {
+    scrollTrigger: {
+      trigger: '.section-marketing',
+      start: 'top 75%',
+    },
+    y: 50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    delay: 0.2
+  });
+</script>

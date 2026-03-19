@@ -1,0 +1,25 @@
+---
+// Vertical Progress Indicator
+---
+<div class="fixed right-6 top-1/4 h-1/2 w-1 bg-zinc-800 rounded-full z-50 overflow-hidden mix-blend-difference hidden md:block">
+  <div id="progress-bar" class="w-full bg-zinc-100 h-0"></div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate the height of the progress bar based on scroll position
+  gsap.to('#progress-bar', {
+    height: '100%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.1 // slight smoothing
+    }
+  });
+</script>

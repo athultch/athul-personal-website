@@ -1,11 +1,22 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Scene from '../components/3d/Scene.jsx';
+import SectionIntro from '../components/SectionIntro.astro';
+import SectionSales from '../components/SectionSales.astro';
+import SectionMarketing from '../components/SectionMarketing.astro';
+import SectionAI from '../components/SectionAI.astro';
+import SectionDeveloper from '../components/SectionDeveloper.astro';
+import SectionIdentity from '../components/SectionIdentity.astro';
 ---
 
 <Layout>
-	<Welcome />
+	<Scene client:only="react" />
+	<main class="relative w-full overflow-hidden z-10 pointer-events-none">
+		<SectionIntro />
+		<SectionSales />
+		<SectionMarketing />
+		<SectionAI />
+		<SectionDeveloper />
+		<SectionIdentity />
+	</main>
 </Layout>

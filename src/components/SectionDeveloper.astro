@@ -1,0 +1,62 @@
+---
+// Developer Phase Section
+---
+<section class="section-developer min-h-[120vh] relative z-50 bg-transparent flex items-center pt-24 pb-24 pointer-events-auto">
+  <div class="container mx-auto px-6 max-w-5xl">
+    <div class="grid md:grid-cols-2 gap-12 items-center flex-row-reverse md:flex-row">
+      <div class="developer-visual order-2 md:order-1 flex justify-center items-center">
+        <div class="font-mono text-emerald-500 text-sm md:text-base dev-code leading-relaxed bg-black/50 p-6 rounded-lg border border-zinc-800 shadow-2xl overflow-hidden w-full aspect-square flex flex-col justify-center whitespace-pre text-left">
+          <!-- Code snippet animation target -->
+          <div><span id="typewriter-text"></span><span class="animate-pulse">_</span></div>
+        </div>
+      </div>
+      <div class="developer-text order-1 md:order-2">
+        <p class="font-sans text-sm uppercase tracking-widest text-emerald-500 mb-4 font-bold">Phase 04</p>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white glitched-text relative inline-block">Then I discovered code</h2>
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed font-bold text-xl">
+          Now I build with AI.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { TextPlugin } from 'gsap/TextPlugin';
+
+  gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+  const codeSnippet = `function transform(self) {
+  return [
+    'Sales',
+    'Marketing',
+    'AI',
+    'Code'
+  ].reduce((exp, phase) => {
+    return exp + phase.lessons;
+  }, new Developer());
+}`;
+
+  gsap.from('.developer-text', {
+    scrollTrigger: {
+      trigger: '.section-developer',
+      start: 'top 75%',
+    },
+    x: 50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out'
+  });
+
+  gsap.to('#typewriter-text', {
+    scrollTrigger: {
+      trigger: '.section-developer',
+      start: 'top 60%',
+    },
+    text: codeSnippet,
+    duration: 3,
+    ease: 'none'
+  });
+</script>

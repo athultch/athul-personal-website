@@ -1,0 +1,33 @@
+---
+// Intro Section
+---
+<section class="section-intro min-h-screen flex flex-col items-center justify-center relative bg-transparent text-white z-10 pointer-events-auto">
+  <div class="intro-content text-center">
+    <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight mb-4 opacity-0 scale-95">Hi, I'm Athul R</h1>
+    <p class="font-sans text-xl md:text-2xl text-zinc-400 opacity-0 translate-y-4">This is my journey</p>
+  </div>
+  <div class="scroll-prompt absolute bottom-10 opacity-0 flex flex-col items-center">
+    <span class="text-xs uppercase tracking-widest text-zinc-500 mb-2">Scroll</span>
+    <div class="block w-[1px] h-12 bg-gradient-to-b from-zinc-500 to-transparent relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full bg-white bg-opacity-50 -translate-y-full animate-[scrolldown_1.5s_ease-in-out_infinite]"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scrolldown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  
+  // Initial load animation
+  setTimeout(() => {
+    gsap.to('.intro-content h1', { opacity: 1, scale: 1, duration: 1.5, ease: 'power4.out' });
+    gsap.to('.intro-content p', { opacity: 1, y: 0, duration: 1.5, ease: 'power4.out', delay: 0.3 });
+    gsap.to('.scroll-prompt', { opacity: 1, duration: 1, delay: 1.2 });
+  }, 100);
+</script>

@@ -1,0 +1,51 @@
+---
+// Sales Phase Section
+---
+<section class="section-sales min-h-screen flex items-center pt-24 pb-24 relative z-20 bg-transparent pointer-events-auto">
+  <div class="container mx-auto px-6 max-w-5xl">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="sales-text">
+        <p class="font-sans text-sm uppercase tracking-widest text-rose-500 mb-4 font-bold">Phase 01</p>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white">I started in Sales</h2>
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed">
+          Grounding myself in real-world scenarios, learning to connect with people and understand their core needs.
+        </p>
+      </div>
+      <div class="sales-visual flex justify-end">
+        <div class="w-full aspect-square bg-zinc-800 rounded-lg overflow-hidden relative group">
+          <div class="absolute inset-0 bg-gradient-to-tr from-rose-900/40 to-transparent transition-opacity duration-700 group-hover:opacity-70"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.sales-text', {
+    scrollTrigger: {
+      trigger: '.section-sales',
+      start: 'top 70%',
+    },
+    x: -50,
+    opacity: 0,
+    duration: 1,
+    ease: 'power3.out'
+  });
+
+  gsap.from('.sales-visual', {
+    scrollTrigger: {
+      trigger: '.section-sales',
+      start: 'top 70%',
+    },
+    x: 50,
+    opacity: 0,
+    duration: 1,
+    ease: 'power3.out',
+    delay: 0.2
+  });
+</script>

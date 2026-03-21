@@ -3,18 +3,31 @@
 ---
 <section class="section-marketing min-h-screen flex items-center pt-24 pb-24 relative z-30 bg-transparent pointer-events-auto">
   <div class="container mx-auto px-6 max-w-5xl">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
       <div class="marketing-visual order-2 md:order-1">
-        <div class="w-full aspect-[4/3] bg-zinc-800 rounded-lg overflow-hidden relative group">
-          <div class="absolute inset-0 bg-gradient-to-bl from-blue-900/40 to-transparent transition-opacity duration-700 group-hover:opacity-70"></div>
+        <div class="w-full aspect-[3/4] md:aspect-[4/3] bg-zinc-800 rounded-lg overflow-hidden relative shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-bl from-blue-900/40 to-transparent z-10 pointer-events-none mix-blend-overlay"></div>
+          <img src="/assets/marketing.png" alt="Athul in Marketing" loading="lazy" decoding="async" class="w-full h-full object-cover object-center cinematic-loop" />
         </div>
       </div>
       <div class="marketing-text order-1 md:order-2">
         <p class="font-sans text-sm uppercase tracking-widest text-blue-500 mb-4 font-bold">Phase 02</p>
         <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white">Then I moved into Marketing</h2>
-        <p class="font-sans text-lg text-zinc-400 leading-relaxed">
-          Focusing on empathy, growth, and high-level strategy to navigate changing environments.
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed mb-8">
+          Bridging empathy and strategy — from luxury wedding brands to running my own hospitality operation.
         </p>
+        <div class="space-y-6">
+          <div class="role-card border-l-2 border-blue-500 pl-5">
+            <p class="text-white font-bold text-base">Marketing Executive — Wedding by Signature</p>
+            <p class="text-blue-400 text-xs uppercase tracking-widest mb-2">Mar 2024 – May 2025 · Kerala</p>
+            <p class="text-zinc-400 text-sm leading-relaxed">Grew premium textile clientele through canvassing, telecalling & showroom engagement. Developed marketing strategies that increased footfall and boosted conversions in the luxury wedding segment.</p>
+          </div>
+          <div class="role-card border-l-2 border-blue-700 pl-5">
+            <p class="text-white font-bold text-base">Hotel Operator — Self-Run Food Service</p>
+            <p class="text-blue-400 text-xs uppercase tracking-widest mb-2">Nov 2022 – Jan 2024 · Kerala</p>
+            <p class="text-zinc-400 text-sm leading-relaxed">Managed staff, budgeting, inventory and vendor relations. Maintained high guest satisfaction and implemented strategies to improve operational efficiency.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -49,3 +62,14 @@
     delay: 0.2
   });
 </script>
+
+<style>
+  .cinematic-loop {
+    animation: panZoom 8s ease-in-out infinite alternate;
+    animation-delay: -2s;
+  }
+  @keyframes panZoom {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(2%, 1%); }
+  }
+</style>

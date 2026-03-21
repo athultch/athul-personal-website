@@ -1,16 +1,42 @@
 ---
 // AI / Video Phase Section
 ---
-<section class="section-ai min-h-[120vh] relative z-40 bg-transparent pointer-events-auto flex items-center justify-center overflow-hidden">
+<section class="section-ai min-h-[120vh] relative z-40 bg-transparent pointer-events-auto flex items-center justify-center overflow-hidden pt-24 pb-24">
   <!-- Background removed for 3D Canvas visibility -->
   
-  <div class="container mx-auto px-6 text-center relative z-10">
-    <div class="ai-content max-w-3xl mx-auto">
-      <p class="font-sans text-sm uppercase tracking-widest text-purple-500 mb-6 font-bold">Phase 03</p>
-      <h2 class="font-display text-5xl md:text-7xl font-bold mb-8 text-white">I explored AI and Videographics</h2>
-      <p class="font-sans text-xl md:text-2xl text-zinc-300 leading-relaxed">
-        A phase of intense creativity and experimentation, breaking the visual boundaries of what's possible.
-      </p>
+  <div class="container mx-auto px-6 max-w-5xl relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div class="ai-text text-left">
+        <p class="font-sans text-sm uppercase tracking-widest text-purple-500 mb-6 font-bold">Phase 03</p>
+        <h2 class="font-display text-4xl md:text-6xl font-bold mb-8 text-white">I explored AI &amp; Videographics</h2>
+        <p class="font-sans text-lg md:text-xl text-zinc-300 leading-relaxed mb-8">
+          Breaking creative and technical boundaries — using AI tools to produce videos, automate workflows, and visualize ideas that once required entire teams.
+        </p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-purple-500 flex-shrink-0"></span>
+            <p class="text-zinc-400 text-sm">AI-powered video creation & content production</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-purple-500 flex-shrink-0"></span>
+            <p class="text-zinc-400 text-sm">Growing expertise in cybersecurity tools & practices</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-purple-500 flex-shrink-0"></span>
+            <p class="text-zinc-400 text-sm">Computer networking fundamentals</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-purple-500 flex-shrink-0"></span>
+            <p class="text-zinc-400 text-sm">Merging creative vision with technical execution</p>
+          </div>
+        </div>
+      </div>
+      <div class="ai-visual">
+        <div class="w-full aspect-[3/4] md:aspect-[4/3] bg-zinc-800 rounded-lg overflow-hidden relative shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-bl from-purple-900/40 to-transparent z-10 pointer-events-none mix-blend-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=900&q=80&fit=crop" alt="AI Video Creation" loading="lazy" decoding="async" class="w-full h-full object-cover object-center cinematic-loop" />
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -21,28 +47,37 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.fromTo('.ai-content', 
-    { scale: 0.8, opacity: 0 },
-    {
-      scale: 1, 
-      opacity: 1,
-      scrollTrigger: {
-        trigger: '.section-ai',
-        start: 'top 60%',
-        end: 'center center',
-        scrub: 1
-      }
-    }
-  );
-
-  gsap.to('.ai-bg', {
-    scale: 1.5,
-    opacity: 0.7,
+  gsap.from('.ai-text', {
     scrollTrigger: {
       trigger: '.section-ai',
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: true
-    }
+      start: 'top 75%',
+    },
+    x: -50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out'
+  });
+
+  gsap.from('.ai-visual', {
+    scrollTrigger: {
+      trigger: '.section-ai',
+      start: 'top 75%',
+    },
+    x: 50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    delay: 0.2
   });
 </script>
+
+<style>
+  .cinematic-loop {
+    animation: panZoom 8s ease-in-out infinite alternate;
+    animation-delay: -1s;
+  }
+  @keyframes panZoom {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-1%, -2%); }
+  }
+</style>

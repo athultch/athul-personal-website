@@ -3,17 +3,35 @@
 ---
 <section class="section-sales min-h-screen flex items-center pt-24 pb-24 relative z-20 bg-transparent pointer-events-auto">
   <div class="container mx-auto px-6 max-w-5xl">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
       <div class="sales-text">
         <p class="font-sans text-sm uppercase tracking-widest text-rose-500 mb-4 font-bold">Phase 01</p>
         <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white">I started in Sales</h2>
-        <p class="font-sans text-lg text-zinc-400 leading-relaxed">
-          Grounding myself in real-world scenarios, learning to connect with people and understand their core needs.
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed mb-8">
+          3 years of building pipelines, closing deals, and earning trust — from battery showrooms to SaaS boardrooms.
         </p>
+        <div class="space-y-6">
+          <div class="role-card border-l-2 border-rose-500 pl-5">
+            <p class="text-white font-bold text-base">Sales Executive — Mediezy Technologies</p>
+            <p class="text-rose-400 text-xs uppercase tracking-widest mb-2">Oct 2025 – Feb 2026 · Ernakulam</p>
+            <p class="text-zinc-400 text-sm leading-relaxed">Generated quality leads, conducted client demos, and prepared proposals & contracts to drive SaaS product sales.</p>
+          </div>
+          <div class="role-card border-l-2 border-rose-700 pl-5">
+            <p class="text-white font-bold text-base">Business Development Executive Intern — Brototype</p>
+            <p class="text-rose-400 text-xs uppercase tracking-widest mb-2">Jun 2025 – Jul 2025 · Ernakulam</p>
+            <p class="text-zinc-400 text-sm leading-relaxed">Handled inbound & outbound sales, managed CRM pipeline, and built client relationships to fuel startup growth.</p>
+          </div>
+          <div class="role-card border-l-2 border-zinc-600 pl-5">
+            <p class="text-white font-bold text-base">Sales Executive — Exide Battery</p>
+            <p class="text-rose-400 text-xs uppercase tracking-widest mb-2">Feb 2022 – Sep 2022 · Kerala</p>
+            <p class="text-zinc-400 text-sm leading-relaxed">Promoted Exide products, consistently met monthly targets, handled objections and provided post-sales support.</p>
+          </div>
+        </div>
       </div>
       <div class="sales-visual flex justify-end">
-        <div class="w-full aspect-square bg-zinc-800 rounded-lg overflow-hidden relative group">
-          <div class="absolute inset-0 bg-gradient-to-tr from-rose-900/40 to-transparent transition-opacity duration-700 group-hover:opacity-70"></div>
+        <div class="w-full aspect-[3/4] md:aspect-square bg-zinc-800 rounded-lg overflow-hidden relative group shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-tr from-rose-900/40 to-transparent z-10 pointer-events-none mix-blend-overlay"></div>
+          <img src="/assets/sales.png" alt="Athul in Sales" loading="lazy" decoding="async" class="w-full h-full object-cover object-center cinematic-loop" />
         </div>
       </div>
     </div>
@@ -49,3 +67,13 @@
     delay: 0.2
   });
 </script>
+
+<style>
+  .cinematic-loop {
+    animation: panZoom 8s ease-in-out infinite alternate;
+  }
+  @keyframes panZoom {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-2%, -1%); }
+  }
+</style>

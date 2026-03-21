@@ -3,19 +3,41 @@
 ---
 <section class="section-developer min-h-[120vh] relative z-50 bg-transparent flex items-center pt-24 pb-24 pointer-events-auto">
   <div class="container mx-auto px-6 max-w-5xl">
-    <div class="grid md:grid-cols-2 gap-12 items-center flex-row-reverse md:flex-row">
-      <div class="developer-visual order-2 md:order-1 flex justify-center items-center">
-        <div class="font-mono text-emerald-500 text-sm md:text-base dev-code leading-relaxed bg-black/50 p-6 rounded-lg border border-zinc-800 shadow-2xl overflow-hidden w-full aspect-square flex flex-col justify-center whitespace-pre text-left">
-          <!-- Code snippet animation target -->
-          <div><span id="typewriter-text"></span><span class="animate-pulse">_</span></div>
+    <div class="grid md:grid-cols-2 gap-12 items-start flex-row-reverse md:flex-row">
+      <div class="developer-visual order-2 md:order-1">
+        <div class="w-full aspect-[3/4] md:aspect-square bg-zinc-800 rounded-lg overflow-hidden relative shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-bl from-emerald-900/40 to-transparent z-10 pointer-events-none mix-blend-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80&fit=crop" alt="Vibe Coding" loading="lazy" decoding="async" class="w-full h-full object-cover object-center cinematic-loop" />
         </div>
       </div>
       <div class="developer-text order-1 md:order-2">
         <p class="font-sans text-sm uppercase tracking-widest text-emerald-500 mb-4 font-bold">Phase 04</p>
         <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 text-white glitched-text relative inline-block">Then I discovered code</h2>
-        <p class="font-sans text-lg text-zinc-400 leading-relaxed font-bold text-xl">
-          Now I build with AI.
+        <p class="font-sans text-lg text-zinc-400 leading-relaxed mb-8">
+          Now I build with AI. Combining business insight with technical skill to ship real products — fast.
         </p>
+        <div class="space-y-5">
+          <div class="role-card border-l-2 border-emerald-500 pl-5">
+            <p class="text-white font-bold text-base">Hospital Management System</p>
+            <p class="text-emerald-400 text-xs uppercase tracking-widest mb-2">Python · Django · PostgreSQL</p>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-3">A full-stack web app enabling patients to book doctor appointments seamlessly through an intuitive web-based platform.</p>
+            <a href="https://github.com/athultch/Hospital-Bookingsystem.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs text-emerald-400 border border-emerald-800 px-3 py-1.5 rounded-full hover:bg-emerald-900/30 transition-colors duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+          <div class="mt-6">
+            <p class="text-zinc-500 text-xs uppercase tracking-widest mb-3">Tech Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">Python</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">Django</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">PostgreSQL</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">Web Development</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">Networking</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs">Cybersecurity</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -24,39 +46,40 @@
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { TextPlugin } from 'gsap/TextPlugin';
 
-  gsap.registerPlugin(ScrollTrigger, TextPlugin);
-
-  const codeSnippet = `function transform(self) {
-  return [
-    'Sales',
-    'Marketing',
-    'AI',
-    'Code'
-  ].reduce((exp, phase) => {
-    return exp + phase.lessons;
-  }, new Developer());
-}`;
+  gsap.registerPlugin(ScrollTrigger);
 
   gsap.from('.developer-text', {
     scrollTrigger: {
       trigger: '.section-developer',
       start: 'top 75%',
     },
-    x: 50,
+    y: 50,
     opacity: 0,
     duration: 1.2,
     ease: 'power3.out'
   });
 
-  gsap.to('#typewriter-text', {
+  gsap.from('.developer-visual', {
     scrollTrigger: {
       trigger: '.section-developer',
-      start: 'top 60%',
+      start: 'top 75%',
     },
-    text: codeSnippet,
-    duration: 3,
-    ease: 'none'
+    y: -50,
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    delay: 0.2
   });
 </script>
+
+<style>
+  .cinematic-loop {
+    animation: panZoom 8s ease-in-out infinite alternate;
+    animation-delay: -3s;
+  }
+  @keyframes panZoom {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(1%, 2%); }
+  }
+</style>
